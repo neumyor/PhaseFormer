@@ -1,4 +1,5 @@
 *.csv
 *.pyc
 /log
+/selected_exps
 .DS_Store
