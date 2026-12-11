@@ -85,6 +85,22 @@ To adapt to other datasets, you can create similar `run_*.py` scripts by followi
 
 ---
 
+## PhaseFormer+
+
+PhaseFormer+ (`src/models/PhaseFormerPlus.py`) adds a trend pathway and gated level/shape fusion to PhaseFormer. `config/phaseformer_plus.py` holds the configurations of the main results (input length 720, nine datasets, horizons 96/192/336/720, seeds 2021-2023), layered as defaults, dataset-level and horizon-level settings.
+
+Datasets additionally used: `solar/Solar.csv` and `m_dense/m_dense.csv` under `resources/all_datasets/`.
+
+```bash
+python run_phaseformer_plus.py --dataset ETTh1 --horizon 96 --seed 2021
+python run_phaseformer_plus.py --all
+python run_phaseformer_plus.py --summary
+```
+
+Results are written to `./log/phaseformer_plus/`. The reported numbers were produced with `torch==2.6.0` and `pytorch-lightning==2.6.5`.
+
+---
+
 ## 🔑 Key Information for Reproducibility
 
 - **Device:** Default `devices=[0]` (single GPU). Modify the Trainer config for multi-GPU or CPU.
