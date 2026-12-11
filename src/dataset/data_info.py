@@ -48,6 +48,20 @@ DATASET_INFO = {
         "root_path": "./resources/all_datasets/traffic",
         "num_variants": 862,
     },
+    "Solar": {
+        "data": "custom",
+        "data_path": "Solar.csv",
+        "batch_size": 16,
+        "root_path": "./resources/all_datasets/solar",
+        "num_variants": 137,
+    },
+    "MDense": {
+        "data": "custom",
+        "data_path": "m_dense.csv",
+        "batch_size": 64,
+        "root_path": "./resources/all_datasets/m_dense",
+        "num_variants": 30,
+    },
     "PEMS04": {
         "data": "pems",
         "data_path": "PEMS04.csv",

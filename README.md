@@ -52,26 +52,18 @@ You can override the default paths or batch sizes directly in the run scripts if
 
 ## 🚀 Quick Start
 
-This repository provides ready-to-run scripts with recommended hyperparameters for each dataset.
-Make sure the corresponding data is available before running.
-
-- **Run ETTh1:**
+Following Time-Series-Library, each dataset has one script in `scripts/long_term_forecast/PhaseFormer/` that gives the full hyperparameters of every horizon. Make sure the corresponding data is available before running.
 
 ```bash
-python run_etth1.py
+# one dataset, horizons 96/192/336/720
+bash scripts/long_term_forecast/PhaseFormer/ETTh1.sh
+# all seven datasets, followed by the collected results
+bash scripts/long_term_forecast/PhaseFormer/run_all.sh
+# collected results of finished runs
+python run_phaseformer.py --summary
 ```
 
-This will train and evaluate on `pred_len ∈ {96, 192, 336, 720}` and export logs & test results to `./log/training_results/PhaseFormer/`.
-
-- **Run Electricity:**
-
-```bash
-python run_electricity.py
-```
-
-It will run on the four forecast horizons and export a result summary CSV.
-
-To adapt to other datasets, you can create similar `run_*.py` scripts by following these examples.
+A single setting can also be run directly, e.g. `python run_phaseformer.py --data ETTh1 --pred_len 96 ...`. `python run_phaseformer.py --help` lists every hyperparameter.
 
 ---
 
@@ -79,14 +71,33 @@ To adapt to other datasets, you can create similar `run_*.py` scripts by followi
 
 - Training progress and per-epoch evaluation metrics (MAE/MSE) are logged by Lightning’s `CSVLogger`:
   - Location: `./log/training_results/PhaseFormer/<dataset-lookback-horizon-...>/`
-- After completion, summary CSV files are generated:
-  - ETTh1: `summary_etth1_*.csv`
-  - Electricity: `summary_electricity_*.csv`
+- The test MSE and MAE of every run are appended to `./log/training_results/PhaseFormer/summary.csv`.
+
+---
+
+## PhaseFormer+
+
+PhaseFormer+ (`src/models/PhaseFormerPlus.py`) adds a trend pathway and gated level/shape fusion to PhaseFormer. The scripts in `scripts/long_term_forecast/PhaseFormerPlus/` reproduce the main results (input length 720, nine datasets, horizons 96/192/336/720, seeds 2021-2023). Each script covers one dataset and gives the full hyperparameters of every horizon.
+
+Datasets additionally used: `solar/Solar.csv` and `m_dense/m_dense.csv` under `resources/all_datasets/`.
+
+```bash
+# one dataset, all horizons and seeds
+bash scripts/long_term_forecast/PhaseFormerPlus/ETTh1.sh
+# all nine datasets, followed by the averaged results
+bash scripts/long_term_forecast/PhaseFormerPlus/run_all.sh
+# averaged results of finished runs
+python run_phaseformer_plus.py --summary
+```
+
+`python run_phaseformer_plus.py --help` lists every hyperparameter.
+
+Results are written to `./log/phaseformer_plus/`. The reported numbers were produced with `torch==2.6.0` and `pytorch-lightning==2.6.5`.
 
 ---
 
 ## 🔑 Key Information for Reproducibility
 
 - **Device:** Default `devices=[0]` (single GPU). Modify the Trainer config for multi-GPU or CPU.
-- **Default window:** `seq_len=720`, `period_len=24` (customizable in run scripts).
+- **Default window:** `seq_len=720`, `period_len=24` (set by `--seq_len` and `--period_len`).
 - **Metrics:** MSE / MAE / RMSE / MAPE (see `src/utils/metrics.py`).
