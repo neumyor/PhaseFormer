@@ -101,3 +101,25 @@ Results are written to `./log/phaseformer_plus/`. The reported numbers were prod
 - **Device:** Default `devices=[0]` (single GPU). Modify the Trainer config for multi-GPU or CPU.
 - **Default window:** `seq_len=720`, `period_len=24` (set by `--seq_len` and `--period_len`).
 - **Metrics:** MSE / MAE / RMSE / MAPE (see `src/utils/metrics.py`).
+---
+
+## 📖 Citation
+
+If you find this repository useful, please cite our papers:
+
+```bibtex
+@inproceedings{niu2026phaseformer,
+  title     = {{PhaseFormer}: From Patches to Phases for Efficient and Effective Time Series Forecasting},
+  author    = {Niu, Yiming and Deng, Jinliang and Tong, Yongxin},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2026}
+}
+
+@article{niu2026phaseformerplus,
+  title   = {{PhaseFormer+}: A Unified Phase-Aligned View of Periodicity and Trend for Efficient Time-Series Forecasting},
+  author  = {Niu, Yiming and Deng, Jinliang and Guo, Jingcai and Wang, Hao and Zhu, Xiaofeng and Tong, Yongxin},
+  journal = {arXiv preprint arXiv:2612.21699},
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2612.21699}
+}
+```
